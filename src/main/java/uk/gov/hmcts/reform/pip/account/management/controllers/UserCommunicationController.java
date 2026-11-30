@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -75,7 +76,7 @@ public class UserCommunicationController {
         description = "User with ID {requesterId} is not authorised to create user communication")
     @PreAuthorize("@userCommunicationAuthorisationService.userCanManageUserCommunication(#requesterId)")
     public ResponseEntity<String> createUserCommunication(
-        @RequestBody UserCommunication userCommunication,
+        @Valid @RequestBody UserCommunication userCommunication,
         @RequestHeader(REQUESTER_ID_HEADER) UUID requesterId
     ) {
         UserCommunication returnedUserCommunication = userCommunicationService.createUserCommunication(
@@ -97,7 +98,7 @@ public class UserCommunicationController {
     @Transactional
     public ResponseEntity<String> updateUserCommunication(
         @PathVariable UUID id,
-        @RequestBody UserCommunication userCommunication,
+        @Valid @RequestBody UserCommunication userCommunication,
         @RequestHeader(REQUESTER_ID_HEADER) UUID requesterId
     ) {
         userCommunicationService.updateUserCommunication(userCommunication, id);
