@@ -79,6 +79,9 @@ All interactions with `pip-account-management` are performed through the API (sp
   - Provides the ability to delete all subscriptions for a location. This is used when deleting a location from CaTH.
   - The ability to retrieve all subscription channels, which is used in our Frontend when setting up third party subscriptions.
   - Triggers a system admin and user email to be sent when subscriptions are deleted due to a location being deleted.
+- Migration support API, enabled with `ENABLE_MIGRATION_SUPPORT_API` and restricted to admin clients:
+  - `GET /migration-support/account` returns all users with their subscriptions and list types, optionally filtered by last signed in date.
+  - `POST /migration-support/account` creates or updates up to 100 users in the same shape. Each user is processed in its own transaction: missing users are created (keeping the supplied user ID if it is free), existing users only have their last signed in and last verified dates moved forward, and subscriptions and list types are only ever added. No emails are sent. `dryRun=true` processes every user then rolls back.
 - Allows the creation of an audit log to log admin activities.
 - Provides MI reporting endpoints, which are used to produce the MI report.
 - Flyway for database modifications via SQL ingestion.
@@ -245,7 +248,7 @@ Below is a table of currently used environment variables for starting the servic
 | MAX_SYSTEM_ADMIN_ACCOUNTS     | The max number of system admin accounts that can exist. Default is 4.                                                                                                                                                                                                  | No        |
 | COURTEL_API                   | API value for third party                                                                                                                                                                                                                                              | No        |
 | ENABLE_TESTING_SUPPORT_API    | Used to conditionally enable testing support API. Default to `false` for the production environment only.                                                                                                                                                              | No        |
-| ENABLE_MIGRATION_SUPPORT_API  | Used to conditionally enable migration support API. Default to `false` for the production environment only.                                                                                                                                                            | No        |
+| ENABLE_MIGRATION_SUPPORT_API  | Used to conditionally enable migration support API (`GET` and `POST /migration-support/account`). Default to `false` for the production environment only.                                                                                                                | No        |
 
 ##### Additional Test secrets
 
