@@ -299,10 +299,21 @@ class AccountAuthorisationServiceTest {
         assertTrue(accountAuthorisationService.userCanCreateAccount(ADMIN_USER_ID, List.of(user)));
     }
 
+    @Test
+    void testSystemAdminCanCreatePiAadVerifiedUser() {
+        adminUser.setRoles(SYSTEM_ADMIN);
+        when(userRepository.findByUserId(ADMIN_USER_ID)).thenReturn(Optional.of(adminUser));
+        user.setRoles(VERIFIED);
+        user.setUserProvenance(UserProvenances.PI_AAD);
+
+        assertTrue(accountAuthorisationService.userCanCreateAccount(ADMIN_USER_ID, List.of(user)));
+    }
+
     @ParameterizedTest
-    @EnumSource(value = Roles.class, names = { INTERNAL_SUPER_ADMIN_CTSC_ROLE, INTERNAL_ADMIN_CTSC_ROLE },
+    @EnumSource(value = Roles.class,
+        names = { INTERNAL_SUPER_ADMIN_CTSC_ROLE, INTERNAL_ADMIN_CTSC_ROLE, "SYSTEM_ADMIN" },
         mode = EnumSource.Mode.EXCLUDE)
-    void testUserCanNotCreatePiAadVerifiedUserWhenNotCtscAdmin(Roles role) {
+    void testUserCanNotCreatePiAadVerifiedUserWhenNotCtscOrSystemAdmin(Roles role) {
         adminUser.setRoles(role);
         adminUser.setUserId(ADMIN_USER_ID);
         user.setRoles(VERIFIED);
