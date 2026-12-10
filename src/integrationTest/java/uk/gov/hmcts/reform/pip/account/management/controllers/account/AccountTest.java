@@ -184,6 +184,23 @@ class AccountTest extends IntegrationTestBase {
         }
 
         @Test
+        void testSystemAdminCanCreatePiAadVerifiedUser() throws Exception {
+            MockHttpServletRequestBuilder request = MockMvcRequestBuilders
+                .post(PI_URL)
+                .content(OBJECT_MAPPER.writeValueAsString(List.of(verifiedUser)))
+                .header(REQUESTER_ID_HEADER, SYSTEM_ADMIN_ID)
+                .contentType(MediaType.APPLICATION_JSON);
+
+            MvcResult response = mockMvc.perform(request).andExpect(status().isCreated()).andReturn();
+            Map<CreationEnum, List<Object>> mappedResponse = OBJECT_MAPPER.readValue(
+                response.getResponse().getContentAsString(), new TypeReference<>() {}
+            );
+
+            assertEquals(1, mappedResponse.get(CreationEnum.CREATED_ACCOUNTS).size(),
+                         "A system admin should be able to create a PI_AAD verified user");
+        }
+
+        @Test
         void testCreateNonPiAadUserWithoutRequestorId() throws Exception {
             PiUser validUser = new PiUser();
             validUser.setEmail("sso-test-user-cath@justice.gov.uk");
