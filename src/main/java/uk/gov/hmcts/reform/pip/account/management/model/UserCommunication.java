@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.EntityListeners;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -40,8 +41,12 @@ public class UserCommunication {
     @Enumerated(EnumType.STRING)
     private AudienceType audienceType;
 
+    @Size(max = 500, message = "Message must be less than 500 characters")
+    @Column(length = 500)
     private String message;
 
+    @Size(max = 500, message = "Welsh message must be less than 500 characters")
+    @Column(length = 500)
     private String welshMessage;
 
     @Type(ListArrayType.class)

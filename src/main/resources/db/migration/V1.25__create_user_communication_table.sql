@@ -1,8 +1,8 @@
 CREATE TABLE IF NOT EXISTS user_communication (
   id uuid NOT NULL PRIMARY KEY,
   audience_type text,
-  message text,
-  welsh_message text,
+  message varchar(500),
+  welsh_message varchar(500),
   user_provenances text[],
   user_roles text[],
   sub_jurisdictions text[],
