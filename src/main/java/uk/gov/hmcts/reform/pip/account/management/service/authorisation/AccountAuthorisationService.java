@@ -51,10 +51,10 @@ public class AccountAuthorisationService {
                 }
                 return true;
             }
-            // Restrict PI AAD Verified user creation to CTSC Admins only
+            // Restrict PI AAD Verified user creation to CTSC Admins and System Admins only
             if (Roles.getAllVerifiedRoles().contains(user.getRoles()) && user.getUserProvenance() == PI_AAD) {
                 Roles adminUserRole = getUser(adminUserId).getRoles();
-                if (!List.of(INTERNAL_SUPER_ADMIN_CTSC, INTERNAL_ADMIN_CTSC).contains(adminUserRole)) {
+                if (!List.of(INTERNAL_SUPER_ADMIN_CTSC, INTERNAL_ADMIN_CTSC, SYSTEM_ADMIN).contains(adminUserRole)) {
                     log.error(writeLog(
                         String.format("User with ID %s is forbidden to create this verified user", adminUserId)
                     ));
