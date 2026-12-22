@@ -95,6 +95,10 @@ public class FunctionalTestBase {
     protected static final String SUBSCRIPTION_MI_DATA_URL = SUBSCRIPTION_URL + "/mi-data-all";
     protected static final String MI_DATA_LOCATION_URL = SUBSCRIPTION_URL + "/mi-data-location";
 
+    // User Communication URLs
+    protected static final String USER_COMMUNICATION_URL = "/communication";
+    protected static final String USER_COMMUNICATION_BY_ID_URL = "/communication/%s";
+
 
     protected static final String TEST_EMAIL_PREFIX = String.format(
         "pip-am-test-email-%s", ThreadLocalRandom.current().nextInt(1000, 9999));
